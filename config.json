@@ -1,0 +1,40 @@
+{
+    "bind_ip": "127.0.0.1",
+    "port": 21000,
+    "channel": "kpa-9498d11f-b7af-4798-a519-ae013d59bb41",
+    "error_notify": {
+        "name": "Administrator",
+        "emails": "your-email-address",
+        "mobiles": ""
+    },
+    "app": {
+        "domain":"paui.kpa.ph",
+        "cache_dir":"C:/paui-logs"
+    },
+    "servers": [
+        {
+            "name" : "backend_api",
+            "hostname" : "/",
+            "cors_policy" : "",
+            "path_pattern": "/{**catch-all}",
+            "health_check_time": 5,
+            "addresses": [
+                {
+                    "server_name": "server-b",
+                    "server_location": "los-angeles",
+                    "server_ip_address": "10.10.10.100",
+                    "server_hostname": "http://10.10.10.100:8080",
+                    "server_health_check": "http://10.10.10.100:8080/health"
+                },
+                {
+                    "server_name": "server-b",
+                    "server_location": "new-york",
+                    "server_ip_address": "20.20.20.200",
+                    "server_hostname": "http://20.20.20.200:8080",
+                    "server_health_check": "http://20.20.20.200:8080/health"
+                }
+                
+            ]
+        }
+    ]
+}
